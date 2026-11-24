@@ -1858,6 +1858,31 @@ If a file with the same name already exists, prompt for confirmation."
                         (erase-buffer)
                         (insert response)
                         (display-buffer output-buffer))))))))
+(leaf agent-shell
+  :ensure t
+  :after exec-path-from-shell
+  :bind (;; グローバルキーバインド（どこからでも呼び出せる操作）
+         ("C-c o o" . agent-shell-opencode-start-agent) ; OpenCodeを起動・切り替え
+         ("C-c o r" . agent-shell-send-region)          ; 選択範囲を送信
+         ("C-c o f" . agent-shell-send-file)            ; 現在のファイルを送信
+         ("C-c o d" . agent-shell-send-dwim)            ; 文脈に応じて自動送信
+         ("C-c o m" . agent-shell-help-menu)            ; 機能一覧メニューを開く
+         ;; チャット画面（agent-shell-mode）専用のキーバインド
+         (:agent-shell-mode-map
+          ("RET" . newline)                             ; Enter単体では改行する（誤送信防止）
+          ("C-c C-c" . shell-maker-submit)))            ; C-c C-c でメッセージを送信する
+  :custom
+  ;; OpenCode側で既にGeminiの認証が完了しているため、追加認証をスキップ
+  (agent-shell-opencode-authentication . '(:none t))
+
+  ;; チャットバッファを画面の右側に分割して表示する
+  (agent-shell-display-action . '((display-buffer-in-side-window)
+                                  (side . right)
+                                  (slot . 0)
+                                  (window-width . 0.45)))
+
+  ;; 画面遷移時に既存のシェルがあれば再利用する
+  (agent-shell-prefer-viewport-interaction . nil))
 
 ;;;;;;;;;;;;;;;;
 (defun key-valid-p (key)

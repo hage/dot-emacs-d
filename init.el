@@ -894,7 +894,6 @@ If a file with the same name already exists, prompt for confirmation."
   :added "2026-05-25"
   :emacs>= 28.1
   :ensure t
-  :after consult project
   :bind (("M-C-o" . consult-project-extra-find)))
 
 (leaf embark

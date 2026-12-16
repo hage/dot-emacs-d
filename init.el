@@ -1873,6 +1873,7 @@ If a file with the same name already exists, prompt for confirmation."
          ("C-c o f" . agent-shell-send-file)            ; 現在のファイルを送信
          ("C-c o d" . agent-shell-send-dwim)            ; 文脈に応じて自動送信
          ("C-c o m" . agent-shell-help-menu)            ; 機能一覧メニューを開く
+         ("C-c o b" . agent-shell-switch-buffer)        ; agent-shellバッファ一覧
          ;; チャット画面（agent-shell-mode）専用のキーバインド
          (:agent-shell-mode-map
           ("RET" . newline)                             ; Enter単体では改行する（誤送信防止）

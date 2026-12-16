@@ -1277,7 +1277,9 @@ If a file with the same name already exists, prompt for confirmation."
   :doc "the Emacs command shell"
   :tag "builtin"
   :added "2021-03-29"
-  :bind ("C-w C-w" . eshell))
+  :bind ("C-w C-w" . eshell)
+  :hook (eshell-mode-hook . (lambda ()
+                              (setq-local company-backends '(company-capf)))))
 (leaf exec-path-from-shell
   :doc "Get environment variables such as $PATH from the shell"
   :req "emacs-24.1" "cl-lib-0.6"

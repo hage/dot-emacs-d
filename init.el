@@ -362,6 +362,13 @@
       (comment-or-uncomment-region beg end)))
   :bind (("C-;" . my-toggle-comment-line)))
 
+(leaf my-insert-today
+  :init
+  (defun my-insert-today ()
+    "Insert today's date in YYYY-MM-DD format."
+    (interactive)
+    (insert (format-time-string "%Y/%m/%d")))
+  :bind (("C-q C-i d" . my-insert-today)))
 
 (leaf my-preview
   ;; `my-preview-commands`は、メジャーモードごとにファイルをプレビュー

@@ -972,7 +972,7 @@ If a file with the same name already exists, prompt for confirmation."
           ("C-n" . company-select-next)
           ("C-p" . company-select-previous)))
   :global-minor-mode global-company-mode
-  :custom ((company-idle-delay            . .8)
+  :custom ((company-idle-delay            . nil) ; 自動的にメニューを開かない
            (company-minimum-prefix-length . 3)
            (company-transformers          . '(company-sort-by-occurrence)))
 

@@ -1870,7 +1870,8 @@ If a file with the same name already exists, prompt for confirmation."
   :ensure t
   :after exec-path-from-shell
   :bind (;; グローバルキーバインド（どこからでも呼び出せる操作）
-         ("C-c o o" . agent-shell-opencode-start-agent) ; OpenCodeを起動・切り替え
+         ("C-c o O" . agent-shell-opencode-start-agent) ; OpenCodeを起動・切り替え
+         ("C-c o o" . agent-shell-toggle)               ; OpenCodeウィンドウの表示切り替え
          ("C-c o r" . agent-shell-send-region)          ; 選択範囲を送信
          ("C-c o f" . agent-shell-send-file)            ; 現在のファイルを送信
          ("C-c o d" . agent-shell-send-dwim)            ; 文脈に応じて自動送信
